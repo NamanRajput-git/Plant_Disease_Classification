@@ -1,0 +1,45 @@
+ Overview:
+
+1. PCA + SVM 
+2. PCA + CNN 
+
+The aim is to show a comparison between a simple machine learning approach and a hybrid approach that combines PCA with CNN and SVM classification.
+
+Dataset (PlantVillage Mini):
+- Based on the PlantVillage dataset (original has 54,000+ images, 38 classes).
+- For simplicity, we created a smaller version with only 4 classes:
+    1. Apple___healthy
+    2. Apple___Black_rot
+    3. Tomato___healthy
+    4. Tomato___Late_blight
+
+Folder Structure:
+plant_disease_detection/
+    dataset/
+        plant_disease_mini/      --> mini dataset (4 classes)
+    notebooks/
+        plant_disease_Classification --> consist code for both model
+    models/
+        svm_pca.joblib           --> Trained SVM model
+        cnn_plant_disease_mini.h5         --> Saved PCA transformer
+     
+ 
+Methods:
+1. PCA + SVM:
+   - Images are flattened into vectors.
+   - PCA reduces dimensionality (keeps only important features).
+   - SVM trained on reduced features.
+   - Works well on small datasets.
+
+2. PCA + CNN:
+   - Custom CNN trained directly on mini dataset.
+   - Serves as a baseline for comparison.
+   - Accuracy is lower due to small dataset size.
+
+
+Results (Expected):
+- PCA + SVM: ~93% accuracy.
+- PCA + CNN : ~90 accuracy (overfitting due to small dataset).
+
+
+
